@@ -53,3 +53,17 @@
     "description": "Оплата за услуги"
 }
 ```
+
+
+## Деплой в продакшн
+
+Для запуска в реальной системе используется Docker Compose. 
+
+Стек технологий: Nginx (веб-сервер), Gunicorn (WSGI), PostgreSQL, RabbitMQ и Celery.
+
+Подготовка:
+1. В .env установить DEBUG=False и сложный SECRET_KEY.
+2. Прописать домен в ALLOWED_HOSTS.
+
+Запуск:
+Контейнеры запускаются в фоне (docker-compose up -d) с политикой автоматического перезапуска. Django должен запускаться через Gunicorn.
