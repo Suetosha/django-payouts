@@ -7,7 +7,7 @@ logger = logging.getLogger(__name__)
 
 
 @shared_task
-def process_payout_task(payment_id):
+def process_payout_task(payment_id: int) -> None:
     try:
         payment = PaymentRequest.objects.get(id=payment_id)
 

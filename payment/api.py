@@ -7,6 +7,6 @@ class PayoutViewSet(viewsets.ModelViewSet):
     queryset = PaymentRequest.objects.all()
     serializer_class = PaymentRequestSerializer
 
-    def perform_create(self, serializer):
+    def perform_create(self, serializer: PaymentRequestSerializer) -> None:
         instance = serializer.save()
         process_payout_task.delay(instance.id)

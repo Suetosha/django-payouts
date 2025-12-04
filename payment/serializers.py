@@ -1,4 +1,5 @@
 from decimal import Decimal
+from typing import Any
 
 from rest_framework import serializers
 
@@ -21,19 +22,19 @@ class PaymentRequestSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'created_at', 'updated_at']
 
     # Валидация суммы
-    def validate_amount(self, value):
+    def validate_amount(self, value: Decimal) -> Decimal:
         if value <= 0:
             raise serializers.ValidationError("Сумма выплаты должна быть строго больше нуля.")
         return value
 
     # Валидация валюты
-    def validate_currency(self, value):
+    def validate_currency(self, value: str) -> str:
         if value not in Currency.values:
             raise serializers.ValidationError(f"Валюта {value} не поддерживается.")
         return value
 
     # Общая валидация нескольких полей
-    def validate(self, data):
+    def validate(self, data: dict[str, Any]) -> dict[str, Any]:
 
         amount = data.get('amount')
         currency = data.get('currency')
